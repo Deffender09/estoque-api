@@ -3,43 +3,12 @@ const router = Router()
 
 import produtosController from '../controllers/produtosController.js'
 
-router.post('/', produtosController.criarProduto)
+router.post('/', produtosController.criar)
 
-router.get('/', produtosController.alterarProduto)
+router.put ('/:id', produtosController.alterar)
 
-router.put ('/:id',(req,res) => {
-    let id = req.params.id
-    let produto = req.body
+router.delete('/:id', produtosController.deletar)
 
-    res.status(200).json({
-        "status": "Alterado",
-        "codigo": 200,
-        "mensagem": `O produto ${id} foi alterado! Nome: ${produto.nome}, Valor: ${produto.preco}`
-
-    })
-    //res.send(`O produto ${id} foi alterado!`)
-})
-
-router.delete('/:id',(req,res) => {
-
-    let id = req.params.id
-    res.status(200).json({
-        "status": "Deletado",
-        "codigo": 200,
-        "mensagem": `O produto ${id} foi alterado! Nome: ${produto.nome}, Valor: ${produto.preco}`
-
-    })
-
-    
-    //res.send(`O produto ${id} foi deletado!`)
-})
-
-router.get('/', (req, res) => {
-    res.status(200).json({
-        "status": "Sucesso",
-        "codigo": 200,
-        "mensagem": `Lista de produtos`
-    })
-})
+router.get('/', produtosController.listar)
 
 export default router
